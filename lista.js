@@ -3,6 +3,7 @@
 
 import { getState, update, CATEGORIAS, UNIDADES, sugerenciasCompra, agregarALista } from './store.js';
 import { esc, toast, agruparPor, fmt } from './ui.js';
+import { buscarEnCatalogo, opcionesDatalist } from './catalogo.js';
 
 export function render(root) {
   const { lista } = getState();
@@ -31,7 +32,8 @@ export function render(root) {
     <form id="f-lista" class="card form" autocomplete="off">
       <div class="full">
         <label for="l-nombre">Producto</label>
-        <input id="l-nombre" required placeholder="Ej. Suavizante, Manzanas" />
+        <input id="l-nombre" list="cat-lista" required placeholder="Ej. Suavizante, Manzanas" />
+        ${opcionesDatalist('cat-lista')}
       </div>
       <div>
         <label for="l-cat">Categoría</label>
@@ -70,10 +72,17 @@ export function render(root) {
     toast(`${sugeridos.length} productos agregados`);
   });
 
+  const ln = root.querySelector('#l-nombre');
+  ln.addEventListener('input', () => {
+    const p = buscarEnCatalogo(ln.value);
+    if (p) { root.querySelector('#l-cat').value = p.categoria; root.querySelector('#l-uni').value = p.unidad; }
+  });
+
   root.querySelector('#f-lista').addEventListener('submit', (e) => {
     e.preventDefault();
-    const nombre = root.querySelector('#l-nombre').value.trim();
-    if (!nombre) return;
+    const escrito = root.querySelector('#l-nombre').value.trim();
+    if (!escrito) return;
+    const nombre = buscarEnCatalogo(escrito)?.nombre || escrito;
     let ok = false;
     update(() => {
       ok = agregarALista(

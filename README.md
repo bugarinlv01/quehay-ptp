@@ -1,7 +1,9 @@
-# QuéHay · IUP
+# QuéHay · PTP (Partially Tested Product)
 
 **Actividad IUP · Innovación con enfoque en mercado (Gpo 502)**
 Equipo: Luis Alberto Bugarín Villasana (A01237263) y Gloria
+
+Versión común que integra los aprendizajes de los experimentos de Luis (Mi alacena) y Gloria (¿Qué cocino?). Ver **CHANGELOG.md**.
 
 ## Necesidad, usuario y propuesta de valor
 - **Necesidad:** en casa se olvida qué hay en el refri y la alacena; se compran cosas repetidas, se acaba lo básico y no se sabe qué cocinar con lo que ya hay.
@@ -18,9 +20,10 @@ Equipo: Luis Alberto Bugarín Villasana (A01237263) y Gloria
 
 ## Cómo correrlo
 Es un sitio estático (HTML + JavaScript, sin compilación). Se despliega en Vercel tal cual.
-Los datos se guardan en el navegador (localStorage). Esta versión no captura datos de uso.
+Los datos se guardan en el navegador (localStorage). 
 
 ## Estructura
 - `index.html`, `styles.css`, `app.js` (navegación), `store.js` (datos compartidos), `ui.js`
+- `catalogo.js` (nuevo en el PTP): productos comunes con unidad y lugar
 - Secciones: `alacena.js`, `lista.js` (Luis) · `super.js`, `recetas.js` (Gloria)
 - `recetas-data.js`: recetario
