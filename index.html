@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuéHay · Tu despensa inteligente</title>
+  <meta name="description" content="Sabe qué tienes, compra solo lo que te falta y cocina con lo que ya hay." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>QuéHay</h1>
+      <p class="tagline">Sabe qué tienes, compra solo lo que te falta y cocina con lo que ya hay.</p>
+    </div>
+    <button id="btn-reset" class="btn-ghost" title="Restablecer datos de ejemplo">↺ Ejemplo</button>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <nav class="tabbar" aria-label="Secciones">
+    <a href="#alacena" data-tab="alacena"><span>🧊</span>Mi alacena</a>
+    <a href="#lista" data-tab="lista"><span>📝</span>Lista</a>
+    <a href="#super" data-tab="super"><span>🛒</span>Modo súper</a>
+    <a href="#recetas" data-tab="recetas"><span>🍳</span>¿Qué cocino?</a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
